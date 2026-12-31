@@ -24,6 +24,7 @@ data class StoredSettings(
     val onboardingCompleted: Boolean = false,
     val hiddenPackages: Set<String> = emptySet(),
     val defaultLauncherBannerDismissed: Boolean = false,
+    val showDoubleTapHint: Boolean = false,
 )
 
 class UmpetinPreferences(private val context: Context) {
@@ -34,6 +35,7 @@ class UmpetinPreferences(private val context: Context) {
         val ONBOARDING_COMPLETED = booleanPreferencesKey("onboarding_completed")
         val HIDDEN_PACKAGES = stringSetPreferencesKey("hidden_packages")
         val BANNER_DISMISSED = booleanPreferencesKey("default_launcher_banner_dismissed")
+        val SHOW_DOUBLE_TAP_HINT = booleanPreferencesKey("show_double_tap_hint")
     }
 
     val settingsFlow: Flow<StoredSettings> = context.umpetinDataStore.data
@@ -46,6 +48,7 @@ class UmpetinPreferences(private val context: Context) {
                 onboardingCompleted = prefs[Keys.ONBOARDING_COMPLETED] ?: false,
                 hiddenPackages = prefs[Keys.HIDDEN_PACKAGES] ?: emptySet(),
                 defaultLauncherBannerDismissed = prefs[Keys.BANNER_DISMISSED] ?: false,
+                showDoubleTapHint = prefs[Keys.SHOW_DOUBLE_TAP_HINT] ?: false,
             )
         }
 
@@ -78,6 +81,12 @@ class UmpetinPreferences(private val context: Context) {
     suspend fun setBannerDismissed(dismissed: Boolean) {
         context.umpetinDataStore.edit { prefs ->
             prefs[Keys.BANNER_DISMISSED] = dismissed
+        }
+    }
+
+    suspend fun setShowDoubleTapHint(show: Boolean) {
+        context.umpetinDataStore.edit { prefs ->
+            prefs[Keys.SHOW_DOUBLE_TAP_HINT] = show
         }
     }
 }

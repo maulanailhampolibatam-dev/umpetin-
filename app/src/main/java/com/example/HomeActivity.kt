@@ -26,7 +26,7 @@ class HomeActivity : ComponentActivity() {
             navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
         )
         setContent {
-            UmpetinApp(viewModel = viewModel)
+            UmpetinApp(viewModel = viewModel, isHomeLauncher = true)
         }
     }
 

@@ -47,7 +47,9 @@ data class UmpetinUiState(
     val isLoadingApps: Boolean = true,
     val isDefaultLauncher: Boolean = false,
     val defaultBannerDismissed: Boolean = false,
+    val showDoubleTapHint: Boolean = false,
     val showDefaultLauncherDialog: Boolean = false,
+    val showLauncherSettingsDialog: Boolean = false,
     val showAppDrawer: Boolean = false,
     val pinDialog: PinDialogState = PinDialogState(),
     val doubleTapPulseTrigger: Int = 0,
@@ -99,6 +101,7 @@ class UmpetinViewModel(application: Application) : AndroidViewModel(application)
                     draftHiddenPackages = initial.hiddenPackages,
                     isDefaultLauncher = isDefault,
                     defaultBannerDismissed = initial.defaultLauncherBannerDismissed,
+                    showDoubleTapHint = initial.showDoubleTapHint,
                 )
             }
             loadInstalledApps()
@@ -114,6 +117,7 @@ class UmpetinViewModel(application: Application) : AndroidViewModel(application)
                         onboardingCompleted = stored.onboardingCompleted,
                         hiddenPackages = stored.hiddenPackages,
                         defaultBannerDismissed = stored.defaultLauncherBannerDismissed,
+                        showDoubleTapHint = stored.showDoubleTapHint,
                     )
                 }
             }
@@ -175,10 +179,13 @@ class UmpetinViewModel(application: Application) : AndroidViewModel(application)
                 packages = selected,
                 markOnboardingComplete = true,
             )
+            val isDefault = appRepository.isDefaultLauncher()
             _uiState.update {
                 it.copy(
                     hiddenPackages = selected,
                     onboardingCompleted = true,
+                    isDefaultLauncher = isDefault,
+                    showDefaultLauncherDialog = !fromVault && !isDefault,
                     destination = if (fromVault) {
                         UmpetinDestination.HiddenVault
                     } else {
@@ -393,6 +400,17 @@ class UmpetinViewModel(application: Application) : AndroidViewModel(application)
         _uiState.update { it.copy(showDefaultLauncherDialog = visible) }
     }
 
+    fun setLauncherSettingsDialogVisible(visible: Boolean) {
+        _uiState.update { it.copy(showLauncherSettingsDialog = visible) }
+    }
+
+    fun setShowDoubleTapHint(show: Boolean) {
+        viewModelScope.launch {
+            preferences.setShowDoubleTapHint(show)
+            _uiState.update { it.copy(showDoubleTapHint = show) }
+        }
+    }
+
     fun dismissDefaultLauncherBanner() {
         viewModelScope.launch {
             preferences.setBannerDismissed(true)
@@ -401,7 +419,12 @@ class UmpetinViewModel(application: Application) : AndroidViewModel(application)
     }
 
     fun openDefaultLauncherSettings(): Boolean {
-        _uiState.update { it.copy(showDefaultLauncherDialog = false) }
+        _uiState.update {
+            it.copy(
+                showDefaultLauncherDialog = false,
+                showLauncherSettingsDialog = false,
+            )
+        }
         return appRepository.openDefaultLauncherSettings()
     }
 

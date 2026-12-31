@@ -29,7 +29,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun UmpetinApp(viewModel: UmpetinViewModel) {
+fun UmpetinApp(
+    viewModel: UmpetinViewModel,
+    isHomeLauncher: Boolean = false,
+) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
 
@@ -80,14 +83,19 @@ fun UmpetinApp(viewModel: UmpetinViewModel) {
                 UmpetinDestination.LauncherHome -> {
                     LauncherHomeScreen(
                         visibleApps = state.visibleApps,
+                        useSystemWallpaper = isHomeLauncher,
                         isDefaultLauncher = state.isDefaultLauncher,
+                        showDoubleTapHint = state.showDoubleTapHint,
                         showDefaultLauncherDialog = state.showDefaultLauncherDialog,
+                        showLauncherSettingsDialog = state.showLauncherSettingsDialog,
                         showAppDrawer = state.showAppDrawer,
                         onDoubleTap = viewModel::onHomeDoubleTap,
                         onLaunchApp = viewModel::launchApp,
                         onLaunchShortcut = viewModel::launchEssentialShortcut,
                         onSetAppDrawerVisible = viewModel::setAppDrawerVisible,
                         onSetDefaultDialogVisible = viewModel::setDefaultLauncherDialogVisible,
+                        onSetLauncherSettingsDialogVisible = viewModel::setLauncherSettingsDialogVisible,
+                        onToggleDoubleTapHint = viewModel::setShowDoubleTapHint,
                         onOpenDefaultLauncherSettings = { viewModel.openDefaultLauncherSettings() },
                     )
                 }
