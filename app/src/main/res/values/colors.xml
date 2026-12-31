@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="umpetin_crimson">#FFDC2626</color>
+    <color name="umpetin_crimson_dark">#FF991B1B</color>
+    <color name="umpetin_bg">#FF0F1115</color>
+    <color name="umpetin_surface">#FF161920</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "Umpetin",
+  "description": "Custom Launcher & App Hider dengan gestur double-tap dan ruang rahasia ber-PIN.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
